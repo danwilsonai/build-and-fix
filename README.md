@@ -1,4 +1,4 @@
-# Build and fix: fewest rules, root cause, smallest correction
+# Build and fix: delete first, root cause, smallest correction
 
 When an AI agent gets something wrong, the natural move is to add a rule. A mistake happens, so you write down how not to make it again.
 
@@ -6,14 +6,13 @@ The problem is that this compounds. A few months in, a simple process has approv
 
 This repo is a short list for building and fixing things with AI the other way around. When something goes wrong, fix the piece of work first, then walk through it in order:
 
-1. Question the requirement
+1. Try to delete it
 2. Find the root cause
-3. Delete before you add
-4. Make the smallest change that leaves room for judgment
-5. Test the change on the case that failed and on one that already worked
-6. Simplify, then speed up, then automate last
+3. Make the smallest change that leaves room for judgment
+4. Test the change on the case that failed and on one that already worked
+5. Simplify, then speed up, then automate last
 
-The order is borrowed from Elon Musk's five-step engineering algorithm (question the requirement, delete, simplify, speed up, automate). Steps 2, 4 and 5 are what working with AI agents adds to it.
+The order is borrowed from Elon Musk's five-step engineering algorithm (question the requirement, delete, simplify, speed up, automate). Steps 2, 3 and 4 are what working with AI agents adds to it.
 
 ## Install
 
@@ -37,9 +36,17 @@ To update, paste the same line again: the install replaces its own section and l
 
 The rest of this page explains each principle.
 
-## 1. Question the requirement
+## 1. Try to delete it
 
-Every rule should say who asked for it and when. That sounds bureaucratic, but it does the opposite: it means any rule can be questioned later, including the ones you wrote yourself. If nobody remembers why a rule exists, or it no longer serves the goal, it's a candidate for deletion.
+Before anything gets built, added, fixed or made faster, find out what already does that job and what would break if the thing were simply gone. This covers a rule, a tool, a check, a step or a whole job.
+
+Agents skip this one more than any other. Give one a slow, expensive step and it'll plan a faster, cheaper version of it, and it won't mention that something else already does most of the job. So the plan or answer has to open with what it found. If that line is missing, you know the look was skipped.
+
+Rules get the same treatment. Say a rule tells the agent to mention something "early," and the agent starts mentioning it before the reader even knows what the piece is about. The instinct is a more detailed rule about placement. The better fix is deleting the original rule, because the model can work out where the thing belongs on its own.
+
+It helps if every rule says who asked for it and when. That sounds bureaucratic, but it does the opposite: it means any rule can be questioned later, including the ones you wrote yourself. If nobody remembers why a rule exists, or it no longer serves the goal, it's a candidate for deletion.
+
+There's a simple test for whether you're deleting enough: if nothing ever needs to be added back, you aren't. And when something does break after a delete, restore only the one boundary that line was guarding, not the whole rule.
 
 A few things are fixed: the law, safety, honesty and privacy. Those get raised with whoever owns them, never worked around.
 
@@ -49,19 +56,11 @@ The most useful question here: would a smart newcomer, given only these instruct
 
 If not, it was a one-off. Fix the piece of work and move on, with no new rule.
 
-If yes, the instructions caused it. And if they caused it once, they probably caused it somewhere else too, so look for the same kind of problem elsewhere.
+If yes, the instructions caused it, and the fix is usually removing the one that did. And if they caused it once, they probably caused it somewhere else too, so look for the same kind of problem elsewhere.
 
 Watch for checks that lie. When a check says everything is broken, the check is usually what's broken. A classic version: an agent tests whether analytics are working on a set of websites, gets "nothing there" on every one, and starts "fixing" the setup, when the real problem is that its test request doesn't look like a browser, so the analytics script never loads for it. The fixes then break the thing that was working. Run a check on something you know works before you believe it.
 
-## 3. Delete before you add
-
-The fix is usually removing an instruction, not adding one.
-
-Say a rule tells the agent to mention something "early," and the agent starts mentioning it before the reader even knows what the piece is about. The instinct is a more detailed rule about placement. The better fix is deleting the original rule, because the model can work out where the thing belongs on its own.
-
-There's a simple test for whether you're deleting enough: if nothing ever needs to be added back, you aren't. And when something does break after a delete, restore only the one boundary that line was guarding, not the whole rule.
-
-## 4. Make the smallest change that leaves room for judgment
+## 3. Make the smallest change that leaves room for judgment
 
 Give the agent the goal and the few boundaries that really matter. Leave the how (placement, order, count, method) to it, unless one of those is a real requirement, like a word limit, a compliance line or the order a deploy has to happen in.
 
@@ -69,13 +68,13 @@ When a correction is needed, a short check at the end of the work usually beats 
 
 The same goes for grading. A long scoring rubric plus example outputs tends to teach the agent to copy the examples and chase the score. A handful of yes/no checks, and no examples to copy, usually works better.
 
-## 5. Test the change on the case that failed and on one that already worked
+## 4. Test the change on the case that failed and on one that already worked
 
 Corrections overshoot. Tell an agent to make sure risks get mentioned, and the next output can turn into a long section of warnings that drowns everything else.
 
 So every fix gets tried twice: on the case that broke, and on one that was already fine. If the fix breaks the good one, it's the wrong fix.
 
-## 6. Simplify, then speed up, then automate last
+## 5. Simplify, then speed up, then automate last
 
 Never polish a step that should have been deleted. And automate last, because a scheduled job locks in whatever waste it started with. If a process is bad, automating it just means it runs badly every night instead of whenever someone remembers to run it.
 
@@ -90,7 +89,7 @@ Measured on one production setup that runs a business through AI agents, over a 
 - **Loading rules only when the task needs them.** Sixteen rules files, about 32,500 tokens, now load only when a task touches their area (a path-scoped rule, a skill, or a file the main instructions point to). Loaded every session, they'd roughly triple the start-up load.
 - **The install's own audit.** Moving on-demand detail out of `CLAUDE.md`, deleting a duplicate section and removing a tool server nobody needed took the estimated load at the start of every session from about 19,050 to about 16,000 tokens.
 
-The biggest savings came from deleting whole processes and rules rather than trimming them, which is step 3 doing most of the work.
+The biggest savings came from deleting whole processes and rules rather than trimming them, which is step 1 doing most of the work.
 
 ## The pattern
 
