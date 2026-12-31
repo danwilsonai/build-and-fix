@@ -77,6 +77,8 @@ Corrections overshoot. Tell an agent to make sure risks get mentioned, and the n
 
 So every fix gets tried twice: on the case that broke, and on one that was already fine. If the fix breaks the good one, it's the wrong fix.
 
+And test it the way it will really run, without the agent that built it taking part. Start the changed process fresh on its real path, with the same entry point, model, inputs and checks, and only the sending turned off. Use cases that weren't used to build it, and look at every first output, unpicked and unedited. The agent that made the change knows what it's hoping for, so any sample it writes, steers, retries or chooses carries knowledge the live run won't have. It looks fixed in the session and comes out different in production.
+
 ## 6. Simplify, then speed up, then automate last
 
 Never polish a step that should have been deleted. And automate last, because a scheduled job locks in whatever waste it started with. If a process is bad, automating it just means it runs badly every night instead of whenever someone remembers to run it.
