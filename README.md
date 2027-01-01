@@ -41,6 +41,8 @@ The rest of this page explains each principle.
 
 Every rule should say who asked for it and when. That sounds bureaucratic, but it does the opposite: it means any rule can be questioned later, including the ones you wrote yourself. If nobody remembers why a rule exists, or it no longer serves the goal, it's a candidate for deletion.
 
+The requirement is often hidden inside the problem. Our server's disk kept filling with video files, and seven fixes in ten days each asked how and when to clear them out. The better question was why those files reached the server at all. Nothing there needed them, so the answer was to stop sending them, not to clear them faster.
+
 A few things are fixed: the law, safety, honesty and privacy. Those get raised with whoever owns them, never worked around.
 
 ## 2. Find the root cause
